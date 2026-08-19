@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama del problema — Avistamientos OVNI</title>
+<style>
+  :root{--bg:#0B1026;--panel:#141B3A;--panel2:#1B2450;--amber:#FFB84C;--cyan:#4DD0E1;--text:#E8ECFF;--muted:#9AA3C7;--red:#FF6B6B;--green:#7BD88F;--line:#2A3563;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;padding:40px 20px;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  h1{font-size:26px;text-align:center;margin-bottom:6px;}
+  .sub{text-align:center;color:var(--muted);margin-bottom:36px;font-size:14px;}
+  .section{margin-bottom:44px;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:800px){.cols{grid-template-columns:1fr;}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .panel h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .prop .dot{background:var(--green);}.ctx .dot{background:var(--red);}
+  .prop{border-color:rgba(123,216,143,.35);}
+  .ctx{border-color:rgba(255,107,107,.35);}
+  .card{background:var(--panel2);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;line-height:1.45;}
+  .card b{color:var(--amber);}
+  .card small{display:block;color:var(--muted);margin-top:3px;font-size:12px;}
+  .centerbox{background:linear-gradient(135deg,#1B2450,#231B50);border:2px solid var(--amber);border-radius:14px;padding:20px;text-align:center;margin-bottom:24px;}
+  .centerbox h3{color:var(--amber);font-size:17px;margin-bottom:8px;}
+  .centerbox p{font-size:13.5px;color:var(--text);line-height:1.5;}
+  .comp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .comp ol{margin-left:20px;font-size:14px;line-height:1.7;}
+  .comp li b{color:var(--cyan);}
+  .verdict{background:rgba(255,184,76,.12);border:1px solid rgba(255,184,76,.5);border-radius:14px;padding:18px 22px;margin-top:20px;font-size:14.5px;line-height:1.6;}
+  .verdict b{color:var(--amber);}
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>&#128760; Avistamientos OVNI: &#191;fen&#243;meno f&#237;sico o fen&#243;meno social?</h1>
+  <div class="sub">Diagrama del problema &#183; Formulaci&#243;n de investigaci&#243;n &#183; Maestr&#237;a en Anal&#237;tica de Datos &#183; Politécnico Grancolombiano</div>
+
+  <div class="section">
+    <div class="centerbox">
+      <h3>PREGUNTA DE INVESTIGACI&#211;N</h3>
+      <p>&#191;Qu&#233; factores &#8212; f&#237;sicos, geogr&#225;ficos y psicosociales &#8212; explican la <b>duraci&#243;n</b> y la <b>frecuencia</b> de los avistamientos OVNI reportados (1906&#8211;2014)?</p>
+    </div>
+
+    <div class="cols">
+      <div class="panel prop">
+        <h3><span class="dot"></span> ELEMENTOS PROPIOS DEL PROBLEMA <small style="color:var(--green);font-weight:normal;">(dentro del sistema analizable)</small></h3>
+        <div class="card"><b>Duraci&#243;n reportada</b> <small>VARIABLE DEPENDIENTE &#183; duration (seconds) &#8212; continua, modelable por regresi&#243;n</small></div>
+        <div class="card"><b>Forma reportada</b> <small>VI &#183; shape &#8212; categ&#243;rica nominal (luz, esfera, disco, tri&#225;ngulo...)</small></div>
+        <div class="card"><b>Fecha y hora del avistamiento</b> <small>VI &#183; datetime &#8594; temporada, mes, d&#237;a de semana, hora</small></div>
+        <div class="card"><b>Ubicaci&#243;n geogr&#225;fica</b> <small>VI &#183; latitude, longitude, state, country</small></div>
+        <div class="card"><b>Demora en el reporte</b> <small>VI derivada &#183; date posted &#8722; datetime (d&#237;as)</small></div>
+        <div class="card"><b>Comentario del testigo</b> <small>Texto no estructurado &#8594; NLP opcional (sentimiento, detalle)</small></div>
+      </div>
+
+      <div class="panel ctx">
+        <h3><span class="dot"></span> ELEMENTOS CONTEXTUALES <small style="color:var(--red);font-weight:normal;">(fuera del dataset &#8212; modulan el problema)</small></h3>
+        <div class="card"><b>Densidad poblacional y urbanizaci&#243;n</b> <small>Censo de EE.UU. &#8212; merge externo &#183; fuente de sesgo de reporte</small></div>
+        <div class="card"><b>Clima y visibilidad</b> <small>Noches despejadas vs. nubladas &#183; condici&#243;n de observaci&#243;n</small></div>
+        <div class="card"><b>Cobertura medi&#225;tica y cultura popular</b> <small>Olas de reportes tras pel&#237;culas/series &#183; retroalimentaci&#243;n</small></div>
+        <div class="card"><b>Eventos astron&#243;micos</b> <small>Meteoros, Venus, sat&#233;lites, lanzamientos &#8212; explicaciones alternativas</small></div>
+        <div class="card"><b>Marco hist&#243;rico</b> <small>Guerra Fr&#237;a (1950s&#8211;70s) vs. era de internet (2000s+)</small></div>
+        <div class="card"><b>Disponibilidad de testigos</b> <small>Actividad humana al aire libre &#183; estacionalidad social</small></div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <b>Flujo de influencia:</b> los elementos contextuales (poblaci&#243;n, clima, medios, astronom&#237;a, historia, testigos) modulan directamente los elementos propios &#8212; especialmente la <b>frecuencia</b> de reportes y la <b>duraci&#243;n percibida</b>. El contexto no es ruido: es parte del mecanismo generador de los datos.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="comp">
+      <h3 style="margin-bottom:14px;">&#9881;&#65039; &#191;RASGOS DE COMPLEJIDAD? <span style="color:var(--amber);">S&#205; &#8212; ENFOQUE DE SISTEMA COMPLEJO ADAPTATIVO</span></h3>
+      <ol>
+        <li><b>Emergencia:</b> los patrones agregados (olas de avistamientos, cl&#250;steres) emergen de decisiones individuales de reportar, sin coordinaci&#243;n central.</li>
+        <li><b>Retroalimentaci&#243;n:</b> la cobertura medi&#225;tica amplifica los reportes, que generan m&#225;s cobertura (amplificaci&#243;n social &#8212; Kasperson et al., 1988).</li>
+        <li><b>No linealidad:</b> un evento trivial (un meteoro) puede desencadenar una ola masiva de reportes en cadena.</li>
+        <li><b>Agentes heterog&#233;neos:</b> testigos con distinta percepci&#243;n, cultura y motivaci&#243;n para reportar.</li>
+        <li><b>Autoorganizaci&#243;n:</b> las "oleadas" de reportes se forman sin ning&#250;n coordinador.</li>
+      </ol>
+      <div class="verdict">
+        <b>Implicaci&#243;n metodol&#243;gica:</b> no es v&#225;lido modelar la duraci&#243;n solo con variables "f&#237;sicas". Los modelos deben incluir confusores sociales (poblaci&#243;n, calendario, medios) y considerar interacciones y retroalimentaci&#243;n. Se sugiere un modelo <b>jer&#225;rquico multinivel</b> (reporte &#8594; condado &#8594; estado &#8594; a&#241;o) y an&#225;lisis de series temporales con detecci&#243;n de olas.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Formulaci&#243;n del problema &#183; Dataset: rishidamarla/ufo-sightings-approx-100000 (NUFORC, ~100.000 registros)</div>
+</div>
+</body>
+</html>
